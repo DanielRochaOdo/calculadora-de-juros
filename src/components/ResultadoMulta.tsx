@@ -32,8 +32,16 @@ export function ResultadoMulta({ resultado }: Props) {
       </dl>
 
       <div className="final-value">
-        <span>Valor final a pagar</span>
-        <strong>{formatarMoeda(resultado.valorFinal)}</strong>
+        <div className="final-value-main">
+          <span>Valor final a pagar</span>
+          <strong>{formatarMoeda(resultado.valorFinal)}</strong>
+        </div>
+
+        <div className="final-breakdown" aria-label="Composição do valor final">
+          <div><span>Valor base da multa</span><strong>{formatarMoeda(resultado.valorBaseMulta)}</strong></div>
+          <div><span>Valor das parcelas vencidas</span><strong>{formatarMoeda(resultado.valorParcelasVencidas)}</strong></div>
+          <div><span>Valor da parcela do mês</span><strong>{formatarMoeda(resultado.valorParcelaMes)}</strong></div>
+        </div>
       </div>
     </section>
   );

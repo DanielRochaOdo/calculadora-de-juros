@@ -138,15 +138,17 @@ dd { margin: 0; font-weight: 700; word-break: break-word; }
   padding: 18px;
   border-radius: 18px;
   background: var(--result-soft);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  display: grid;
+  gap: 14px;
 }
+.final-value-main { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .final-value span { font-size: .95rem; color: var(--muted); }
 .final-value strong { font-size: clamp(1.4rem, 3vw, 2rem); color: var(--success); }
+.final-breakdown { display: grid; gap: 4px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--success) 22%, transparent); }
+.final-breakdown div { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: .78rem; }
+.final-breakdown strong { font-size: .78rem; color: var(--text); }
 @media (max-width: 760px) {
   .grid, .result-grid { grid-template-columns: 1fr; }
-  .actions, .final-value { flex-direction: column; align-items: stretch; }
+  .actions, .final-value-main { flex-direction: column; align-items: stretch; }
   .theme-toggle { top: 12px; right: 12px; width: 54px; height: 54px; }
 }
